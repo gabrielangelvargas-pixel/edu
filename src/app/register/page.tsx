@@ -21,7 +21,7 @@ export default async function RegisterPage() {
         <RegisterForm />
         <p className={styles.authLink}>¿Ya tenés una cuenta? <Link href="/login">Volver al ingreso</Link></p>
       </section>
-      <p className={styles.footer}>Cadena · Gestión de procesos y lotes</p>
+      <p className={styles.footer}>Cadenas Eduardo · Gestión de procesos y lotes</p>
     </main>
   );
 }

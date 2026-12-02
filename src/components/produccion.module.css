@@ -1,0 +1,33 @@
+.contenido { max-width: 1120px; margin: auto; padding: 32px clamp(16px, 5vw, 48px) 60px; }
+.contenido a { color: var(--green); font-weight: 600; text-underline-offset: 3px; }
+.contenido h2, .contenido h3, .contenido p { margin: 0; }
+.contenido h2 { font-size: 1.4rem; }
+.contenido h3 { font-size: 1rem; }
+.encabezado, .fila { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; }
+.encabezado { justify-content: space-between; }
+.encabezado p, .suave { color: var(--muted); }
+.panel { margin: 16px 0; padding: clamp(16px, 3vw, 24px); background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
+.panel > * + * { margin-top: 16px; }
+.formulario fieldset, .busqueda { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; }
+.formulario fieldset { padding: 0; border: 0; margin: 0; min-width: 0; }
+.formulario label, .busqueda label { display: grid; gap: 6px; font-size: .875rem; font-weight: 600; min-width: min(150px, 100%); }
+.formulario label.casilla { display: flex; align-items: center; min-height: 42px; min-width: 0; }
+.formulario input:not([type=checkbox]), .formulario select, .busqueda input { min-height: 42px; max-width: 100%; padding: 8px 10px; color: var(--ink); border: 1px solid #849a90; border-radius: 6px; background: white; }
+.contenido button { min-height: 42px; border: 0; border-radius: 6px; padding: 8px 14px; background: var(--green); color: white; font-weight: 700; cursor: pointer; }
+.contenido button:disabled { opacity: .65; cursor: wait; }
+.contenido :focus-visible { outline: 2px solid var(--green-2); outline-offset: 3px; }
+.contenido summary { cursor: pointer; color: var(--green); font-weight: 700; }
+.contenido details > :not(summary), .formulario > p { margin-top: 12px; }
+.contenido .error { color: #8c2524; }
+.tabla { overflow: auto; }
+.tabla table { width: 100%; border-collapse: collapse; text-align: left; font-size: .9rem; }
+.tabla th, .tabla td { padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.tabla th { background: var(--canvas); }
+.datos { display: flex; flex-wrap: wrap; gap: 14px 26px; margin-bottom: 0; }
+.datos dt { font-size: .875rem; color: var(--muted); }
+.datos dd { margin: 4px 0 0; font-weight: 600; }
+.etapas { list-style: none; margin: 0; padding: 0; }
+.etapas > li { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.etapas > li:last-child { border-bottom: 0; padding-bottom: 0; }
+.etapas form, .etapas li > p { margin-top: 12px; }
+.estado { display: inline-block; border-radius: 5px; background: var(--mint); color: var(--green); padding: 4px 8px; font-size: .8rem; font-weight: 700; }

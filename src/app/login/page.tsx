@@ -16,12 +16,12 @@ export default async function LoginPage() {
       <section className={styles.card}>
         <div className={styles.brandMark}><span /></div>
         <span className={styles.eyebrow}>CONTROL DE PRODUCCIÓN</span>
-        <h1>Bienvenido a Cadena</h1>
+        <h1>Bienvenido a Cadenas Eduardo</h1>
         <p>Ingresá con tus credenciales para acceder al seguimiento del taller.</p>
         <LoginForm />
         <p className={styles.authLink}>¿Todavía no tenés acceso? <Link href="/register">Crear una cuenta</Link></p>
       </section>
-      <p className={styles.footer}>Cadena · Gestión de procesos y lotes</p>
+      <p className={styles.footer}>Cadenas Eduardo · Gestión de procesos y lotes</p>
     </main>
   );
 }

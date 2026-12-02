@@ -6,8 +6,8 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Cadena | Control de producción",
-  description: "Trazabilidad de lotes y procesos de fabricación de cadenas de plata.",
+  title: "Cadenas Eduardo | Trazabilidad",
+  description: "Trazabilidad de lotes y procesos de fabricación de cadenas.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

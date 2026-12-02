@@ -1,6 +1,6 @@
 "use client";
 
-import { Activity, Boxes, LayoutDashboard, LogOut, Menu, Users, X } from "lucide-react";
+import { Boxes, LogOut, Menu, Users, X } from "lucide-react";
 import Link from "next/link";
 import { useRef } from "react";
 import type { AuthUser } from "@/types/auth";
@@ -8,7 +8,7 @@ import styles from "./app-navigation.module.css";
 
 const roleLabels = { admin: "Administrador", supervisor: "Supervisor", operator: "Operario" };
 
-const screenTitles = { summary: "Resumen", lots: "Lotes", rolling: "Laminación y trefilación", users: "Usuarios" };
+const screenTitles = { lots: "Trazabilidad", users: "Usuarios" };
 
 export function AppNavigation({ user, current, dateLabel, databaseConnected }: {
   user: Pick<AuthUser, "displayName" | "role">;
@@ -36,21 +36,14 @@ export function AppNavigation({ user, current, dateLabel, databaseConnected }: {
         onClick={(event) => { if (event.target === event.currentTarget) close(); }}>
         <div className={styles.drawerContent}>
           <div className={styles.brand}>
-            <div><strong id="cadena-menu-title">CADENA</strong><small>Control de producción</small></div>
+            <div><strong id="cadena-menu-title">Cadenas Eduardo</strong><small>Control de producción</small></div>
             <button type="button" className={styles.iconButton} onClick={close} aria-label="Cerrar menú" autoFocus>
               <X size={22} aria-hidden="true" />
             </button>
           </div>
           <nav className={styles.nav} aria-label="Navegación principal">
-            <Link href="/" aria-current={current === "summary" ? "page" : undefined} onClick={close}>
-              <LayoutDashboard size={18} aria-hidden="true" />Resumen
-            </Link>
-            <Link href="/lotes" aria-current={current === "lots" ? "page" : undefined} onClick={close}>
+            <Link href="/" aria-current={current === "lots" ? "page" : undefined} onClick={close}>
               <Boxes size={18} aria-hidden="true" />Lotes
-            </Link>
-            <p>PROCESOS</p>
-            <Link href="/procesos/laminacion-trefilacion" aria-current={current === "rolling" ? "page" : undefined} onClick={close}>
-              <Activity size={18} aria-hidden="true" />Laminación y trefilación
             </Link>
             {user.role === "admin" && (
               <>

@@ -4,7 +4,6 @@ import { createHash, randomBytes, scryptSync, timingSafeEqual } from "node:crypt
 import type { ResultSetHeader, RowDataPacket } from "mysql2";
 import { cookies } from "next/headers";
 import { getPool } from "@/lib/db";
-import { ensureSpanishSchema } from "@/lib/spanish-schema";
 import type { AuthRole, AuthUser, ManagedUser } from "@/types/auth";
 
 const SESSION_COOKIE = "cadena_session";
@@ -53,7 +52,6 @@ function toAuthUser(row: UserRow): AuthUser {
 }
 
 async function initializeAuthSchema() {
-  await ensureSpanishSchema();
   const pool = getPool();
 
   await pool.query(`
@@ -70,12 +68,6 @@ async function initializeAuthSchema() {
   `);
 
   await pool.query(`
-    ALTER TABLE usuarios
-      MODIFY rol ENUM('admin','supervisor','operator') NULL DEFAULT NULL,
-      MODIFY activo BOOLEAN NOT NULL DEFAULT FALSE
-  `);
-
-  await pool.query(`
     CREATE TABLE IF NOT EXISTS sesiones_usuario (
       hash_token CHAR(64) PRIMARY KEY,
       usuario_id BIGINT UNSIGNED NOT NULL,
@@ -86,8 +78,9 @@ async function initializeAuthSchema() {
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
   `);
 
-  const initialUsername = process.env.INITIAL_ADMIN_USERNAME?.trim() || "Admin";
-  const initialPassword = process.env.INITIAL_ADMIN_PASSWORD || "admin123";
+  const initialUsername = process.env.INITIAL_ADMIN_USERNAME?.trim();
+  const initialPassword = process.env.INITIAL_ADMIN_PASSWORD;
+  if (!initialUsername || !initialPassword) return;
   const [existing] = await pool.execute<UserRow[]>(
     "SELECT id FROM usuarios WHERE nombre_usuario = ? LIMIT 1",
     [initialUsername],
@@ -181,9 +174,9 @@ export async function createSession(userId: string) {
 }
 
 export async function getCurrentUser(): Promise<AuthUser | null> {
-  await ensureAuthSchema();
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
   if (!token) return null;
+  await ensureAuthSchema();
 
   const [rows] = await getPool().execute<UserRow[]>(`
     SELECT u.id, u.nombre_usuario, u.nombre_visible, u.hash_contrasena, u.rol
