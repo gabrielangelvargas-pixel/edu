@@ -63,11 +63,14 @@ const seleccionarLotes = `
 
 export async function consultarProduccion(busqueda: string, codigo: string) {
   const pool = getPool();
-  const [[lotes], [operarios], [modelos], [seleccion]] = await Promise.all([
+  // MariaDB puede asignar intercalaciones distintas a un parámetro y al literal vacío.
+  const filtro = busqueda
+    ? "LOCATE(CONVERT(? USING utf8mb4) COLLATE utf8mb4_unicode_ci, l.codigo) > 0"
+    : "l.lote_origen_id IS NULL";
+  const [[lotes], [operarios], [modelos], lote] = await Promise.all([
     pool.execute<Lote[]>(`${seleccionarLotes}
-      WHERE (? = '' AND l.lote_origen_id IS NULL)
-        OR (? <> '' AND LOCATE(?, l.codigo) > 0)
-      ORDER BY l.id DESC LIMIT 100`, [busqueda, busqueda, busqueda]),
+      WHERE ${filtro}
+      ORDER BY l.id DESC LIMIT 100`, busqueda ? [busqueda] : []),
     pool.query<Operario[]>(`
       SELECT CAST(id AS CHAR) AS id, nombre_visible AS nombre FROM usuarios
       WHERE activo = TRUE AND rol IS NOT NULL ORDER BY nombre_visible
@@ -75,9 +78,12 @@ export async function consultarProduccion(busqueda: string, codigo: string) {
     pool.query<Modelo[]>(`
       SELECT CAST(id AS CHAR) AS id, nombre, requiere_matrizado FROM modelos_cadena ORDER BY nombre
     `),
-    pool.execute<Lote[]>(`${seleccionarLotes} WHERE l.codigo = ?`, [codigo]),
+    codigo
+      ? pool.execute<Lote[]>(`${seleccionarLotes}
+          WHERE l.codigo = CONVERT(? USING utf8mb4) COLLATE utf8mb4_unicode_ci`, [codigo])
+          .then(([filas]) => filas[0])
+      : undefined,
   ]);
-  const lote = seleccion[0];
   if (!lote) return { lotes, operarios, modelos, detalle: null };
 
   const [[etapas], [sublotes]] = await Promise.all([
